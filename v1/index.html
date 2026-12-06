@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CASE FILE 01: ANNA O.</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<style>
+:root{--g:#82ff9e;--p:#ff4fd8;--c:#6cf;--bg:#05070d;--dim:#4c9a60;--y:#ffd36b}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 20% 0%,#10244a 0,#05070d 55%) fixed;color:var(--g);font-family:"Courier New",monospace;min-height:100vh}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+.wrap{max-width:1100px;margin:0 auto;padding:18px}
+h1{margin:.2em 0 0;font-size:1.9rem;letter-spacing:.14em;color:#e8f3ff;text-shadow:0 0 14px var(--c)}
+.sub{color:var(--p);letter-spacing:.2em;font-size:.8rem}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px;margin-top:14px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.bar{display:flex;justify-content:space-between;gap:10px;align-items:center;color:var(--dim);font-size:.8rem;border:1px solid #1d5a30;border-bottom:0;border-radius:10px 10px 0 0;padding:6px 12px;background:#000}
+#mute,#lang{background:#000;color:var(--g);border:1px solid #1d5a30;border-radius:10px;font:inherit;font-size:.75rem;padding:2px 9px;margin-left:8px;cursor:pointer}#mute:hover,#lang:hover{border-color:var(--p);color:var(--p)}
+.tele{display:flex;flex-direction:column}
+.pt{display:flex;gap:12px;align-items:center;background:#06101a;border:1px solid #1d5a30;border-bottom:0;padding:10px 12px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:bold;color:#05070d;background:var(--c);box-shadow:0 0 12px var(--c)}
+.av.mt{background:var(--g);box-shadow:0 0 12px var(--g)}.av.ma{background:var(--y);box-shadow:0 0 12px var(--y)}.av.mw{background:#8a8aa8;box-shadow:0 0 8px #8a8aa8}
+.pt b{color:#e8f3ff}.pt .st{font-size:.75rem;color:var(--dim)}
+#mood{margin-left:auto;font-size:.75rem;color:var(--p);border:1px solid #5a1d52;border-radius:10px;padding:2px 9px}
+#chat{background:#000;border:1px solid var(--g);padding:14px;height:56vh;min-height:340px;overflow-y:auto;box-shadow:0 0 24px rgba(130,255,158,.15);font-size:.95rem;line-height:1.45}
+.sys{color:var(--c);letter-spacing:.1em;text-align:center;margin:6px 0 10px;font-weight:bold}
+.narr{color:var(--dim);font-style:italic;margin:6px 0 12px;white-space:pre-wrap}
+.msg{margin:0 0 12px;max-width:88%}.msg .who{font-size:.7rem;color:var(--dim);margin-bottom:2px}
+.msg .bub{padding:8px 12px;border-radius:12px;white-space:pre-wrap}
+.msg.ana{margin-right:auto}.msg.ana .bub{background:#0d1f2d;border:1px solid #1e4a6a;color:#cfeaff}
+.msg.you{margin-left:auto;text-align:right}.msg.you .bub{background:#1a0d22;border:1px solid #6a1e5e;color:#ffd0f4;text-align:left}
+.sup{border-left:3px solid var(--y);padding:4px 10px;margin:0 0 14px;color:var(--y);font-size:.85rem}.sup .tag{font-weight:bold;letter-spacing:.1em}.sup .dl{color:var(--dim);font-size:.75rem;margin-top:2px}
+#typing{height:1.2em;font-size:.75rem;color:var(--dim);padding:4px 12px;background:#000;border:1px solid var(--g);border-top:0;border-bottom:0;visibility:hidden}
+#choices{display:flex;flex-direction:column;gap:8px;padding:10px;background:#000;border:1px solid var(--g);border-top:1px solid #1d5a30;border-radius:0 0 10px 10px;min-height:56px}
+.choice{display:flex;gap:10px;text-align:left;background:#000;color:var(--g);border:1px solid #1d5a30;border-radius:10px;padding:8px 12px;font:inherit;font-size:.9rem;cursor:pointer;line-height:1.35}
+.choice:hover,.choice:focus{border-color:var(--p);color:#fff;outline:0}.choice .num{color:var(--p);font-weight:bold}.choice.big{justify-content:center;color:var(--p);border-color:var(--p);font-weight:bold}
+.hint{font-size:.7rem;color:var(--dim)}
+.file{border:1px solid #1d5a30;border-radius:10px;background:#000;box-shadow:0 0 18px rgba(108,204,255,.08);align-self:start}
+.file .hd{padding:8px 12px;color:var(--c);letter-spacing:.14em;font-weight:bold;border-bottom:1px solid #1d5a30}
+#tabs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px}#tabs button{background:#000;color:var(--g);border:1px solid #1d5a30;border-radius:12px;font:inherit;font-size:.75rem;padding:3px 10px;cursor:pointer}#tabs button.on,#tabs button:hover{border-color:var(--p);color:var(--p)}
+#pane{padding:6px 12px 12px;max-height:56vh;overflow-y:auto;font-size:.85rem;line-height:1.4}
+.fact{margin:0 0 8px;padding-left:10px;border-left:2px solid #1e4a6a;color:#cfeaff}.dim{color:var(--dim)}
+.term{margin-bottom:8px}.term b{color:var(--p);display:block}.term span{color:#cfeaff}
+.start h2,.rep h2{color:#e8f3ff;letter-spacing:.14em;text-shadow:0 0 12px var(--c);margin:.2em 0 .6em}
+.disc{border:1px solid var(--y);color:var(--y);padding:8px 10px;border-radius:8px;font-size:.85rem}
+.rep h3{color:var(--p);letter-spacing:.1em;margin:1.2em 0 .4em;font-size:.95rem}.rep ul{padding-left:18px;margin:0}.rep li{margin-bottom:.5em;color:#cfeaff}
+.rep .top{display:flex;gap:16px;align-items:center;margin-bottom:12px}.grade{font-size:3.4rem;font-weight:bold;color:var(--p);text-shadow:0 0 16px var(--p);border:2px solid var(--p);border-radius:12px;width:84px;height:84px;display:grid;place-items:center}
+.gl{color:var(--dim)}.gn{color:#e8f3ff;font-size:1.1rem}
+.bar2{display:flex;gap:10px;align-items:center;margin:6px 0}.bl{width:170px;font-size:.8rem}.tr{flex:1;height:12px;background:#08120c;border:1px solid #1d5a30;border-radius:6px;overflow:hidden}.fl{display:block;height:100%;background:linear-gradient(90deg,var(--c),var(--p))}.bv{width:44px;text-align:right;font-size:.8rem}
+footer{color:var(--dim);font-size:.75rem;margin-top:14px}
+</style></head><body><div class="wrap">
+<h1 id="h1">CASE FILE 01: ANNA O.</h1><div class="sub" id="sub"></div>
+<div class="grid">
+<section class="tele">
+<div class="bar"><span id="barl"></span><span><button id="lang" type="button" title="Language">EN</button><button id="mute" type="button" aria-pressed="false" title="Toggle sound">sound: on</button></span></div>
+<div class="pt"><div class="av" id="av">AO</div><div><b>Anna O.</b><div class="st" id="sessline"></div></div><div id="mood"></div></div>
+<div id="chat" aria-live="polite"></div>
+<div id="typing"></div>
+<div id="choices"></div>
+</section>
+<aside class="file"><div class="hd" id="ftitle">CASE FILE</div><div id="tabs"></div><div id="pane"></div></aside>
+</div>
+<footer id="foot"></footer>
+</div>
+<script>
+"use strict";
+function t(a,b){return [a,b]}
+/* CASE FILE 01: ANNA O. content. t(en,es) -> pair. d = deltas r (rapport), i (insight), e (ethics and boundaries), s (care and safety) */
+var SES=[
+/* ---------------- SESSION 1 ---------------- */
+{title:t("First Contact","Primer contacto"),date:t("Vienna, late November 1880","Viena, finales de noviembre de 1880"),
+intro:t("You are Dr. Josef Breuer, a respected Vienna physician and the family doctor. A 21-year-old woman, whom case reports will later call Anna O., needs you. Her father is gravely ill and she has nursed him day and night. Now she has a stubborn cough and other troubles. Telehealth chat is a modern stand-in for Breuer's house calls. The history below is real, simplified.","Eres el Dr. Josef Breuer, un respetado médico de Viena y médico de la familia. Una mujer de 21 años, a quien los informes llamarán después Anna O., te necesita. Su padre está gravemente enfermo y ella lo ha cuidado día y noche. Ahora tiene una tos terca y otros problemas. El chat de telesalud es un sustituto moderno de las visitas a domicilio de Breuer. La historia que sigue es real, simplificada."),
+close:t("Session closed. You have the first outline of the picture: a bright, exhausted young woman, a sick father, and symptoms that do not fit one neat illness.","Sesión cerrada. Tienes un primer esbozo: una joven brillante y agotada, un padre enfermo y síntomas que no encajan en una sola enfermedad."),
+nodes:[
+{ana:t("Doctor. Forgive me, it is hard for me to talk. My father is so ill. I sit with him all night, and in the day I am nothing. *coughs* That cough never stops when I think of him.","Doctor. Perdone, me cuesta hablar. Mi padre está muy enfermo. Me quedo con él toda la noche y de día no soy nada. *tose* Esa tos no se detiene cuando pienso en él."),
+ unlock:["father"],
+ ch:[
+ {txt:t("Thank you for connecting, Fräulein. Take your time. Tell me what your days have been like.","Gracias por conectarse, Fräulein. Con calma. Cuénteme cómo han sido sus días."),d:{r:2,i:1,e:0,s:0},fact:["absences"],rep:t("The nights are at his bed. In the day I lie down and the room goes dark. I lose hours, Doctor. My mother says I am being difficult.","Las noches las paso junto a su cama. De día me recuesto y el cuarto se oscurece. Pierdo horas, Doctor. Mi madre dice que estoy siendo difícil."),fb:t("An open question builds the alliance and gathers history at the same time.","Una pregunta abierta construye la alianza y reúne historia a la vez.")},
+ {txt:t("A cough like that is nerves. Rest and cold baths and it will pass.","Una tos así son nervios. Reposo y baños fríos y se le pasará."),d:{r:-1,i:-1,e:0,s:0},rep:t("*quietly* Then it is nothing, and I am only being silly. I am sorry to have troubled you.","*en voz baja* Entonces no es nada y solo soy tonta. Lamento haberlo molestado."),fb:t("Naming a cause before you have listened shuts the patient down. She learned to doubt her own account.","Nombrar una causa antes de escuchar cierra al paciente. Ella aprendió a dudar de su propio relato.")},
+ {txt:t("Before anything else, I'd like a physical exam to rule out illness, and your family's account.","Antes que nada, quisiera hacer un examen físico para descartar una enfermedad y escuchar el relato de su familia."),d:{r:0,i:2,e:1,s:1},fact:["ruledout"],rep:t("Of course. My mother says I have been difficult. But Doctor, you will find nothing in the lungs? I fear it is catching.","Claro. Mi madre dice que he sido difícil. Pero Doctor, ¿no encontrará nada en los pulmones? Temo que sea contagioso."),fb:t("Ruling out medical causes first is sound practice. Do not let it replace listening.","Descartar causas médicas primero es buena práctica. No debe reemplazar la escucha.")}
+ ]},
+{ana:t("My right arm is stiff and I cannot feel it. My eyes play tricks, things look too big or crooked. And sometimes the words just leave me.","Mi brazo derecho está rígido y no lo siento. Mis ojos me engañan, las cosas se ven demasiado grandes o torcidas. Y a veces las palabras simplemente me abandonan."),
+ unlock:["arm"],
+ ch:[
+ {txt:t("That sounds frightening. Which of these has been the hardest to live with?","Eso suena aterrador. ¿Cuál de estas cosas ha sido la más difícil de vivir?"),d:{r:2,i:1,e:0,s:0},rep:t("The words. I have always loved language. To reach for a word and find a hole there... that is the worst.","Las palabras. Siempre he amado el lenguaje. Buscar una palabra y encontrar un hueco... eso es lo peor."),fb:t("Validation first, then follow what matters most to her.","Primero validar, luego seguir lo que más le importa a ella.")},
+ {txt:t("Let's build a timeline. When did each symptom begin, and what was happening at that time?","Armemos una línea de tiempo. ¿Cuándo empezó cada síntoma y qué pasaba en ese momento?"),d:{r:0,i:2,e:0,s:0},rep:t("The cough began in July, at Ischl, when Father first fell ill. The arm... I think the same week. I had not thought they were connected.","La tos empezó en julio, en Ischl, cuando Padre enfermó por primera vez. El brazo... creo que la misma semana. No había pensado que estuvieran conectados."),fb:t("Linking symptoms to events is the core of good case formulation.","Vincular síntomas con eventos es el núcleo de una buena formulación del caso.")},
+ {txt:t("Let's not dwell on symptoms. Try to think of pleasant things.","No nos detengamos en los síntomas. Intente pensar en cosas agradables."),d:{r:-1,i:-1,e:0,s:0},rep:t("Pleasant things... *a long silence* I will try, Doctor.","Cosas agradables... *un largo silencio* Lo intentaré, Doctor."),fb:t("Redirecting away from distress tells a patient her pain is unwelcome.","Desviar el malestar le dice a la paciente que su dolor no es bienvenido.")}
+ ]},
+{ana:t("Doctor, will you tell my mother everything I say to you?","Doctor, ¿le dirá a mi madre todo lo que yo le diga?"),
+ ch:[
+ {txt:t("What you tell me stays between us, unless your safety is at risk. I will share only what the family needs to know.","Lo que me cuente queda entre nosotros, salvo que su seguridad esté en riesgo. Compartiré solo lo que la familia necesite saber."),d:{r:2,i:0,e:2,s:0},rep:t("Thank you. Then I can speak plainly. I have not been able to, with anyone.","Gracias. Entonces puedo hablar con claridad. No he podido hacerlo con nadie."),fb:t("Clear confidentiality, with its limits, is the base of any therapeutic frame.","Una confidencialidad clara, con sus límites, es la base de todo encuadre terapéutico.")},
+ {txt:t("Your family pays for this care. They have a right to every detail.","Su familia paga esta atención. Tienen derecho a cada detalle."),d:{r:-2,i:0,e:-2,s:0},rep:t("*after a pause* Then I will tell you only what Mother may hear.","*tras una pausa* Entonces solo le diré lo que Madre pueda oír."),fb:t("Promising no privacy teaches a patient to hide the very things you need to know.","No prometer privacidad enseña al paciente a ocultar justo lo que necesitas saber.")},
+ {txt:t("I can't promise anything yet.","Todavía no puedo prometer nada."),d:{r:-1,i:0,e:0,s:0},rep:t("I see. I will be careful, then.","Entiendo. Entonces tendré cuidado."),fb:t("Honest, but vague. A patient needs the rules of the room stated.","Honesto, pero vago. Un paciente necesita que se digan las reglas de la sala.")}
+ ]}
+]},
+/* ---------------- SESSION 2 ---------------- */
+{title:t("The Private Theatre","El teatro privado"),date:t("Vienna, winter 1880 to 1881","Viena, invierno de 1880 a 1881"),
+intro:t("Weeks pass. She is often drowsy in the afternoon, then wakes into an altered, dreamy state in the evening. In that state she tells stories and her German begins to fail her. She will soon call this her 'private theatre'.","Pasan las semanas. Por las tardes suele estar somnolienta y por la noche despierta en un estado alterado, como de ensueño. En ese estado cuenta historias y su alemán empieza a fallarle. Pronto lo llamará su 'teatro privado'."),
+close:t("The evening sessions leave a pattern: after she talks, her mood lifts for a while. Neither of you has a name for it yet.","Las sesiones nocturnas dejan un patrón: después de hablar, su ánimo mejora por un tiempo. Ninguno de los dos tiene aún un nombre para eso."),
+nodes:[
+{ana:t("[Her German has gone. She writes in English.] I have been telling stories in my head, like a theatre only I can see. When I tell them aloud, the cloud lifts a little. I call it my private theatre.","[Su alemán se ha ido. Habla en inglés.] He estado contando historias en mi cabeza, como un teatro que solo yo veo. Cuando las cuento en voz alta, la nube se levanta un poco. Lo llamo mi teatro privado."),
+ unlock:["theatre"],
+ ch:[
+ {txt:t("Tell me the stories. I'll listen and I won't judge.","Cuénteme las historias. Escucharé sin juzgar."),d:{r:2,i:2,e:0,s:0},rep:t("There is a girl by a sickbed... the room is very quiet... she must not make a sound. *she goes on, and you listen*","Hay una muchacha junto a un lecho de enfermo... el cuarto está muy callado... no debe hacer ningún ruido. *sigue, y tú escuchas*"),fb:t("Letting her lead is how the 'talking cure' began. It was her discovery, not yours.","Dejarla guiar es como empezó la 'cura por la palabra'. Fue un descubrimiento de ella, no tuyo.")},
+ {txt:t("Stories won't treat an illness. Let's try a sedative to settle you.","Las historias no tratan una enfermedad. Probemos un sedante para calmarla."),d:{r:-1,i:-1,e:0,s:-2},rep:t("A draught again. It makes me heavy, and the clouds come anyway.","Otra vez una poción. Me vuelve pesada y las nubes vienen igual."),fb:t("Sedatives were handed out freely then. Reaching for one first closes a door and carries dependence risk.","Los sedantes se daban sin freno entonces. Recurrir a ellos primero cierra una puerta y conlleva riesgo de dependencia.")},
+ {txt:t("Let's give it a structure: a set time, a set length, and you choose what to tell.","Démosle una estructura: hora fija, duración fija y usted elige qué contar."),d:{r:1,i:1,e:2,s:1},rep:t("A set hour... yes. I think I would feel safer if it had a shape.","Una hora fija... sí. Creo que me sentiría más segura si tuviera forma."),fb:t("A predictable frame protects both patient and clinician. Breuer's visits had no such limit.","Un encuadre predecible protege a paciente y clínico. Las visitas de Breuer no tenían tal límite.")}
+ ]},
+{ana:t("My native tongue has gone. I can only speak English now, sometimes French or Italian. And at night, black snakes crawl on the wall, and my fingers turn into snakes.","Mi lengua materna se ha ido. Ahora solo puedo hablar inglés, a veces francés o italiano. Y de noche, serpientes negras trepan por la pared y mis dedos se vuelven serpientes."),
+ unlock:["language","snakes"],
+ ch:[
+ {txt:t("That must be terrifying. Let's write down when each started. Language loss can follow deep distress.","Debe ser aterrador. Anotemos cuándo empezó cada cosa. La pérdida del idioma puede seguir a un malestar profundo."),d:{r:1,i:2,e:0,s:0},rep:t("When Father's fever worsened. I sat by his bed and dozed, and my arm hung over the chair... and I saw a black snake coming toward him.","Cuando la fiebre de Padre empeoró. Me senté junto a su cama y dormité, con el brazo colgando de la silla... y vi una serpiente negra que iba hacia él."),fb:t("Tracing a symptom back to a scene is exactly what this method does best.","Rastrear un síntoma hasta una escena es lo que este método hace mejor.")},
+ {txt:t("She is performing for attention. Don't indulge it.","Lo hace por llamar la atención. No hay que consentirlo."),d:{r:-2,i:-1,e:-1,s:0},rep:t("*she goes silent and will not type for a long while*","*se queda callada y no escribe durante un buen rato*"),fb:t("Dismissing real distress as 'attention seeking' was common then, and still harms patients now.","Descartar un malestar real como 'llamar la atención' era común entonces y aún daña a los pacientes.")},
+ {txt:t("I'll speak English with you, and you can use whatever language helps. I'm listening.","Hablaré en inglés con usted y puede usar el idioma que le ayude. La escucho."),d:{r:2,i:1,e:0,s:0},rep:t("Thank you. You are the only one who does not make me feel mad.","Gracias. Usted es el único que no me hace sentir loca."),fb:t("Meeting her in her language built trust fast. Breuer did exactly this.","Encontrarse con ella en su idioma generó confianza rápido. Breuer hizo exactamente esto.")}
+ ]},
+{ana:t("It is strange, Doctor. When I have told the story, the cloud really does lift. I call it chimney sweeping. The talking sweeps it away.","Es extraño, Doctor. Cuando he contado la historia, la nube realmente se levanta. Lo llamo deshollinar la chimenea. Hablar la barre."),
+ unlock:["sweeping"],
+ ch:[
+ {txt:t("Let's use it. You choose the topics, I follow, and we note what seems to lift.","Usémoslo. Usted elige los temas, yo sigo y anotamos lo que parece aliviar."),d:{r:1,i:2,e:0,s:0},rep:t("Yes. It feels like mine, then. Not something done to me.","Sí. Entonces se siente mío. No algo que me hacen."),fb:t("She named the 'talking cure' herself. Patient-led pacing is still good practice.","Ella misma nombró la 'cura por la palabra'. Seguir el ritmo del paciente sigue siendo buena práctica.")},
+ {txt:t("I'll set the topics. Your father first, every time.","Yo fijaré los temas. Su padre primero, siempre."),d:{r:-1,i:0,e:0,s:0},rep:t("*tight* If you like, Doctor.","*tensa* Como usted quiera, Doctor."),fb:t("Too directive too soon. Pushing a topic can flood a patient.","Demasiado directivo muy pronto. Empujar un tema puede abrumar al paciente.")},
+ {txt:t("That's unscientific. Let's go back to physical treatments only.","Eso no es científico. Volvamos solo a los tratamientos físicos."),d:{r:-1,i:-2,e:0,s:0},rep:t("As you wish. But Doctor, the talking is the only thing that has helped.","Como usted diga. Pero Doctor, hablar es lo único que me ha ayudado."),fb:t("Ignoring what actually helps is a missed observation. Test it, do not dismiss it.","Ignorar lo que realmente ayuda es una observación perdida. Pruébalo, no lo descartes.")}
+ ]}
+]},
+/* ---------------- SESSION 3 ---------------- */
+{title:t("Grief","Duelo"),date:t("Vienna, April 1881","Viena, abril de 1881"),
+intro:t("Her father dies on April 5, 1881. In the weeks before, she was confined to her own bed and could barely see him. Her condition worsens sharply after his death.","Su padre muere el 5 de abril de 1881. En las semanas previas ella estuvo postrada en su propia cama y apenas pudo verlo. Su estado empeora mucho tras su muerte."),
+close:t("She is deeply low, and you now see her every day. The treatment is turning into the center of her life.","Está muy deprimida y ahora la ves todos los días. El tratamiento se está convirtiendo en el centro de su vida."),
+nodes:[
+{ana:t("Father is gone. I was ill in the next room and could not stand at his bed. I feel nothing and everything. Sometimes I do not hear you when you speak.","Padre ha muerto. Yo estaba enferma en el cuarto de al lado y no pude estar junto a su cama. No siento nada y lo siento todo. A veces no la oigo cuando usted habla."),
+ unlock:["death"],
+ ch:[
+ {txt:t("I'm so sorry. You loved him, and you couldn't be there. That is a heavy thing to carry.","Lo siento mucho. Usted lo amaba y no pudo estar allí. Eso es muy pesado de cargar."),d:{r:2,i:1,e:0,s:1},rep:t("Yes. That is it exactly. *she weeps for the first time in your sessions*","Sí. Eso es exactamente. *llora por primera vez en tus sesiones*"),fb:t("Naming the grief and the guilt together gave her permission to feel both.","Nombrar a la vez el duelo y la culpa le dio permiso para sentir ambos.")},
+ {txt:t("You must be strong now, for your mother's sake.","Ahora debe ser fuerte, por su madre."),d:{r:-2,i:0,e:0,s:-1},rep:t("Yes. Strong. *the line goes quiet*","Sí. Fuerte. *la línea se queda en silencio*"),fb:t("'Be strong' is the oldest way to close a patient off from mourning.","'Sé fuerte' es la forma más antigua de cerrar al paciente el camino del duelo.")},
+ {txt:t("Tell me about him. Who was he to you?","Cuénteme de él. ¿Quién era para usted?"),d:{r:2,i:2,e:0,s:0},rep:t("He was my whole world, Doctor. He read to me. He taught me to think. I nursed him because I could not bear to lose him.","Era todo mi mundo, Doctor. Me leía. Me enseñó a pensar. Lo cuidé porque no soportaba perderlo."),fb:t("Exploring the relationship, not just the loss, shows what the symptoms may be protecting.","Explorar la relación, no solo la pérdida, muestra lo que los síntomas pueden estar protegiendo.")}
+ ]},
+{ana:t("I cannot eat. The food will not go down. Some days I take almost nothing.","No puedo comer. La comida no baja. Hay días en que casi no tomo nada."),
+ unlock:["food"],
+ ch:[
+ {txt:t("I'll check what you've taken each day and arrange regular medical monitoring with your family's help.","Revisaré qué ha tomado cada día y organizaré un control médico regular con ayuda de su familia."),d:{r:0,i:0,e:1,s:2},rep:t("Yes. If someone keeps count, it is less frightening.","Sí. Si alguien lleva la cuenta, da menos miedo."),fb:t("Physical safety comes first. Involving the family here is proportionate and keeps her safe.","La seguridad física va primero. Involucrar a la familia aquí es proporcionado y la protege.")},
+ {txt:t("Let's try what you do enjoy, small and often, and see whether it changes with how you feel.","Probemos lo que sí le agrada, poco y seguido, y veamos si cambia según cómo se siente."),d:{r:1,i:1,e:0,s:1},rep:t("Small... yes. I can manage small.","Poco... sí. Eso puedo."),fb:t("Gentle and useful, but pair it with monitoring.","Amable y útil, pero combínalo con seguimiento.")},
+ {txt:t("That's willpower. She will eat when she is hungry enough.","Es cuestión de voluntad. Comerá cuando tenga suficiente hambre."),d:{r:-1,i:-1,e:0,s:-2},rep:t("*she weakens over the next days*","*se debilita en los días siguientes*"),fb:t("Treating a symptom as stubbornness risks real harm. Never wait out a refusal to eat.","Tratar un síntoma como terquedad arriesga un daño real. Nunca esperes a que pase una negativa a comer.")}
+ ]},
+{ana:t("You come every day, Doctor. You are the only one who understands me. Please do not leave me.","Usted viene cada día, Doctor. Es el único que me entiende. Por favor no me deje."),
+ ch:[
+ {txt:t("I'm here, and I also want you to have more support: your family, friends, and a colleague of mine you can meet.","Estoy aquí, y también quiero que tenga más apoyo: su familia, amigos y un colega mío al que pueda conocer."),d:{r:1,i:0,e:2,s:2},rep:t("More people... I would like to try. But I will miss our talks.","Más gente... me gustaría intentarlo. Pero extrañaré nuestras charlas."),fb:t("Care that widens the circle protects a patient from depending on one person.","Un cuidado que amplía el círculo protege al paciente de depender de una sola persona.")},
+ {txt:t("I will always be here for you, day or night, whenever you need me.","Siempre estaré aquí para usted, de día o de noche, cuando me necesite."),d:{r:1,i:0,e:-2,s:-2},rep:t("Oh, Doctor. Then I am not alone. *she relaxes, and relies on you more*","Ay, Doctor. Entonces no estoy sola. *se relaja y depende más de usted*"),fb:t("Warm, but boundless promises build dependence and exhaust the clinician. Breuer did this.","Cálido, pero las promesas sin límite crean dependencia y agotan al clínico. Breuer lo hizo.")},
+ {txt:t("Please don't talk like that.","Por favor no hable así."),d:{r:-2,i:0,e:0,s:0},rep:t("*she is silent, and ashamed*","*se queda callada, avergonzada*"),fb:t("Shutting down a need does not make it go away. It makes it unspoken.","Cerrar una necesidad no la hace desaparecer. La deja sin decir.")}
+ ]}
+]},
+/* ---------------- SESSION 4 ---------------- */
+{title:t("The Glass of Water","El vaso de agua"),date:t("Vienna, spring and summer 1882","Viena, primavera y verano de 1882"),
+intro:t("Over many months, you have found that when a symptom's first scene is recalled with its full feeling, that symptom can fade. It is slow work. In the hot summer of 1882 she cannot drink at all, though she is desperately thirsty.","Durante muchos meses has descubierto que cuando se recuerda la primera escena de un síntoma con toda su emoción, ese síntoma puede ceder. Es un trabajo lento. En el caluroso verano de 1882 no puede beber nada, aunque tiene muchísima sed."),
+close:t("A single symptom has yielded to memory. It looks like a breakthrough. It also looks like something that could be oversold.","Un síntoma ha cedido ante un recuerdo. Parece un avance. También parece algo que podría exagerarse."),
+nodes:[
+{ana:t("I am thirsty, so thirsty. But when the glass touches my lips I push it away. I cannot drink. Why?","Tengo sed, muchísima sed. Pero cuando el vaso toca mis labios lo aparto. No puedo beber. ¿Por qué?"),
+ unlock:["water"],
+ ch:[
+ {txt:t("Let's go back. When did you first feel this? What do you remember around water, or a glass?","Volvamos atrás. ¿Cuándo lo sintió por primera vez? ¿Qué recuerda sobre el agua o un vaso?"),d:{r:1,i:2,e:0,s:1},fact:["glass"],rep:t("There was an English lady companion I disliked. One day I saw her little dog drinking from her glass. I said nothing, out of politeness. *her voice rises in anger and disgust* Then I asked for water, and I drank and woke up with the glass at my lips... and it was gone.","Había una dama de compañía inglesa que no me agradaba. Un día vi a su perrito beber de su vaso. No dije nada, por cortesía. *su voz sube con rabia y asco* Entonces pedí agua, bebí y desperté con el vaso en los labios... y el síntoma se había ido."),fb:t("Tracing the symptom to a scene and letting the feeling out is the heart of what Breuer reported.","Rastrear el síntoma hasta una escena y dejar salir la emoción es el corazón de lo que Breuer reportó.")},
+ {txt:t("Drink it. If you won't, we will have to give you fluids by force.","Bébalo. Si no, tendremos que darle líquidos a la fuerza."),d:{r:-2,i:0,e:-2,s:0},rep:t("*she shakes and will not speak to you again that day*","*tiembla y no vuelve a hablarte ese día*"),fb:t("Coercion adds fear to the symptom and breaks trust.","La coerción suma miedo al síntoma y rompe la confianza.")},
+ {txt:t("First, safety. We will arrange fluids by safe means and watch her closely, then talk about it.","Primero, la seguridad. Organizaremos líquidos por vías seguras y la vigilaremos de cerca, y luego hablaremos."),d:{r:0,i:0,e:1,s:2},rep:t("Thank you. I feel looked after. Perhaps I can tell you about it now.","Gracias. Me siento cuidada. Quizá ahora pueda contárselo."),fb:t("Safety first is right. Then return to the story.","La seguridad primero es correcto. Luego volver a la historia.")}
+ ]},
+{ana:t("I woke with the glass at my lips and I drank. Doctor, it is really gone. Is it really gone?","Desperté con el vaso en los labios y bebí. Doctor, de verdad se ha ido. ¿De verdad se ha ido?"),
+ ch:[
+ {txt:t("That's a real step. But one symptom lifting doesn't mean they all will. We'll go carefully and track it.","Es un avance real. Pero que un síntoma ceda no significa que todos lo harán. Iremos con cuidado y lo registraremos."),d:{r:1,i:2,e:0,s:1},rep:t("Carefully. Yes. I do not want to hope too fast.","Con cuidado. Sí. No quiero ilusionarme demasiado rápido."),fb:t("Calibrated optimism keeps hope honest. This is the step the published case skipped.","El optimismo calibrado mantiene la esperanza honesta. Es el paso que el caso publicado omitió.")},
+ {txt:t("Wonderful! We have the method. We'll clear every symptom this way, quickly.","¡Maravilloso! Tenemos el método. Despejaremos todos los síntomas así, rápido."),d:{r:1,i:-2,e:0,s:-1},rep:t("*she smiles, and her hope rises with yours*","*sonríe y su esperanza sube con la tuya*"),fb:t("A single success does not make a cure. Promising speed sets everyone up to fail.","Un solo éxito no es una cura. Prometer rapidez prepara el fracaso de todos.")},
+ {txt:t("Perhaps coincidence. We shouldn't give the talking the credit.","Quizá fue casualidad. No debemos atribuirle mérito a hablar."),d:{r:-1,i:0,e:0,s:0},rep:t("*she looks small*","*se ve pequeña*"),fb:t("Skepticism is healthy. Offering it to her as a verdict is not.","El escepticismo es sano. Ofrecérselo como veredicto no lo es.")}
+ ]},
+{ana:t("Another memory is coming. The snake, my arm, Father in the bed... I am afraid of it. It is too much.","Viene otro recuerdo. La serpiente, mi brazo, Padre en la cama... Le tengo miedo. Es demasiado."),
+ ch:[
+ {txt:t("We can pause. Breathe with me. Say as much or as little as you want, and we can stop whenever you say.","Podemos pausar. Respire conmigo. Diga tanto o tan poco como quiera y podemos parar cuando usted diga."),d:{r:2,i:1,e:1,s:2},rep:t("*breathes* Then I can say it. I was dozing. My arm was dead asleep. And I saw the snake. I could not move.","*respira* Entonces puedo decirlo. Estaba dormitando. Mi brazo estaba dormido como muerto. Y vi la serpiente. No pude moverme."),fb:t("Pacing and control make hard memories tolerable. Do not skip this step.","El ritmo y el control hacen tolerables los recuerdos duros. No omitas este paso.")},
+ {txt:t("Push on. Don't stop until it's all out.","Siga. No pare hasta que todo salga."),d:{r:-1,i:0,e:0,s:-2},rep:t("*she cries out, and is shaking for a long time afterwards*","*grita y tiembla durante mucho rato después*"),fb:t("Forcing the pace risks overwhelming her. Stronger release is not better therapy.","Forzar el ritmo arriesga abrumarla. Más descarga no es mejor terapia.")},
+ {txt:t("That's too distressing. Let's change the subject.","Es demasiado angustiante. Cambiemos de tema."),d:{r:-1,i:-1,e:0,s:0},rep:t("Yes. Better not. *but the fear stays*","Sí. Mejor no. *pero el miedo se queda*"),fb:t("Avoiding every hard memory leaves the source untouched.","Evitar cada recuerdo difícil deja la fuente intacta.")}
+ ]}
+]},
+/* ---------------- SESSION 5 ---------------- */
+{title:t("Ending Treatment","Terminar el tratamiento"),date:t("Vienna, June to July 1882","Viena, de junio a julio de 1882"),
+intro:t("You have seen her nearly every day for about 18 months. She also has severe facial pain, and she has been given morphine and chloral. Your wife is tired of the long evenings you spend at her bedside. You are exhausted. Something must change.","La has visto casi a diario durante unos 18 meses. También tiene un dolor facial intenso y le han dado morfina y cloral. Tu esposa está cansada de las largas noches que pasas junto a su cama. Estás agotado. Algo tiene que cambiar."),
+close:t("The work is closing, but how it closes is up to you.","El trabajo se cierra, pero cómo se cierra depende de ti."),
+nodes:[
+{ana:t("You look tired, Doctor. Is everything all right? Your wife... I heard she does not like that you come so often.","Se ve cansado, Doctor. ¿Está todo bien? Su esposa... oí que no le gusta que venga tan a menudo."),
+ unlock:["strain"],
+ ch:[
+ {txt:t("I'll ask a colleague to review the case and set a clear plan. I may reduce my visits, and I'll explain why.","Pediré a un colega que revise el caso y fijaré un plan claro. Quizá reduzca mis visitas y le explicaré por qué."),d:{r:1,i:1,e:2,s:2},rep:t("A plan. That is kind. I was afraid you would just vanish.","Un plan. Eso es amable. Temía que simplemente desapareciera."),fb:t("Consultation and openness protect everyone. Breuer sought no supervision.","Consultar y ser transparente protege a todos. Breuer no buscó supervisión.")},
+ {txt:t("Everything is fine. I'll keep coming every day, and tell no one.","Todo está bien. Seguiré viniendo cada día y no se lo diré a nadie."),d:{r:0,i:0,e:-2,s:-2},rep:t("*she nods, but her eyes are worried*","*asiente, pero sus ojos están preocupados*"),fb:t("Overextending in secret is the classic route to burnout and boundary drift.","Excederse en secreto es el camino clásico al agotamiento y a la deriva de límites.")},
+ {txt:t("Tomorrow is our last day. No further explanation is needed.","Mañana es nuestro último día. No hacen falta más explicaciones."),d:{r:-2,i:0,e:-2,s:-1},rep:t("*she goes very white*","*palidece mucho*"),fb:t("Abrupt endings without a plan harm the patient. Closure is part of the treatment.","Terminar de golpe sin plan daña al paciente. El cierre es parte del tratamiento.")}
+ ]},
+{ana:t("My face hurts so, Doctor. The pain is terrible. I need the morphine. Please, more.","Me duele tanto la cara, Doctor. El dolor es terrible. Necesito la morfina. Por favor, más."),
+ unlock:["neuralgia"],
+ ch:[
+ {txt:t("We'll use it sparingly and monitored, ask another physician for a second opinion, and plan for lowering it later.","La usaremos con moderación y supervisada, pediremos la opinión de otro médico y planearemos reducirla después."),d:{r:1,i:1,e:1,s:2},rep:t("Yes. If someone is watching, I can trust it.","Sí. Si alguien vigila, puedo confiar."),fb:t("Real pain deserves care. A taper plan and a second opinion limit the risk of dependence.","El dolor real merece atención. Un plan de reducción y una segunda opinión limitan el riesgo de dependencia.")},
+ {txt:t("Whatever you need. I'll give you as much as you ask for.","Lo que necesite. Le daré tanto como pida."),d:{r:1,i:0,e:-1,s:-2},rep:t("*relief washes over her, then she asks again the next day*","*el alivio la inunda y al día siguiente vuelve a pedir*"),fb:t("Unlimited access feels kind and builds dependence. Her sanatorium records later show dependence.","El acceso ilimitado parece amable y crea dependencia. Sus registros del sanatorio muestran luego dependencia.")},
+ {txt:t("No pain medicine at all. It's all in your head.","Nada de analgésicos. Está todo en su cabeza."),d:{r:-2,i:-1,e:-1,s:-1},rep:t("*she cries quietly into the pillow*","*llora en silencio sobre la almohada*"),fb:t("Denying treatment for real pain, and shaming her, harms trust and body alike.","Negar tratamiento a un dolor real, y avergonzarla, daña la confianza y el cuerpo.")}
+ ]},
+{ana:t("Doctor, what happens now? Am I well? Will you stay with me?","Doctor, ¿qué pasa ahora? ¿Estoy curada? ¿Se quedará conmigo?"),
+ final:true,
+ ch:[
+ {txt:t("You are not fully well yet, and I can't give you everything you need. I'll refer you to a sanatorium for rest and specialist care, hand over my notes, and write to you.","Aún no está del todo bien y no puedo darle todo lo que necesita. La derivaré a un sanatorio para descanso y atención especializada, entregaré mis notas y le escribiré."),d:{r:1,i:1,e:2,s:2},rep:t("Thank you for being honest. I am afraid, but I think I can do it.","Gracias por ser honesto. Tengo miedo, pero creo que puedo hacerlo."),fb:t("A referral, a handover and an honest account of progress is the ethical way to end.","Una derivación, un traspaso y un balance honesto del progreso es la manera ética de terminar.")},
+ {txt:t("You are cured. We are finished. I'm very pleased with the result.","Está curada. Hemos terminado. Estoy muy satisfecho con el resultado."),d:{r:0,i:-2,e:-1,s:-2},rep:t("Cured? ...If you say so, Doctor.","¿Curada? ...Si usted lo dice, Doctor."),fb:t("Declaring a cure that has not happened is the biggest error in this case. Breuer's published account did exactly this.","Declarar una cura que no ha ocurrido es el mayor error de este caso. La publicación de Breuer hizo exactamente esto.")},
+ {txt:t("Let's carry on as we have been. There is no need to change anything.","Sigamos como hasta ahora. No hace falta cambiar nada."),d:{r:0,i:0,e:-2,s:-1},rep:t("*she relaxes, and nothing changes*","*se relaja, y nada cambia*"),fb:t("Drifting on without a plan keeps the dependency and the strain.","Seguir a la deriva sin plan mantiene la dependencia y la tensión.")}
+ ]}
+]}
+];
+
+/* case file facts: id -> tab (case|obs), text */
+var FACTS={
+base:{tab:"case",t:t("Patient: 'Anna O.' (a pseudonym). Age 21. Vienna, Austria-Hungary. Intelligent, bookish, close to her father.","Paciente: 'Anna O.' (seudónimo). 21 años. Viena, Austria-Hungría. Inteligente, lectora, muy unida a su padre.")},
+role:{tab:"case",t:t("You: Dr. Josef Breuer, respected physician and the family doctor. This is a simplified retelling of real events.","Tú: Dr. Josef Breuer, médico respetado y médico de la familia. Es un relato simplificado de hechos reales.")},
+father:{tab:"case",t:t("Her father fell gravely ill in mid-1880. She nursed him through the nights until she became ill herself.","Su padre enfermó gravemente a mediados de 1880. Ella lo cuidó por las noches hasta enfermar ella misma.")},
+death:{tab:"case",t:t("Her father died on April 5, 1881. Her condition worsened afterwards.","Su padre murió el 5 de abril de 1881. Su estado empeoró después.")},
+strain:{tab:"case",t:t("You have visited almost daily for about 18 months. Your wife is unhappy about it. You are worn out.","Has visitado casi a diario durante unos 18 meses. Tu esposa está descontenta. Estás agotado.")},
+ruledout:{tab:"obs",t:t("Physical exam: nothing in the lungs. No clear medical cause found for the symptoms so far.","Examen físico: nada en los pulmones. Hasta ahora no se halla una causa médica clara de los síntomas.")},
+absences:{tab:"obs",t:t("Drowsy in the afternoon, then 'absences' or clouds in the evening, with lost hours.","Somnolienta por la tarde y luego 'ausencias' o nubes por la noche, con horas perdidas.")},
+arm:{tab:"obs",t:t("Stiff, numb right arm. Vision problems. Nervous cough. Trouble finding words.","Brazo derecho rígido y entumecido. Problemas de visión. Tos nerviosa. Dificultad para encontrar palabras.")},
+theatre:{tab:"obs",t:t("In the evening she enters a dreamy state and tells stories. She calls it her 'private theatre'. Afterwards she feels better.","Por la noche entra en un estado de ensueño y cuenta historias. Lo llama su 'teatro privado'. Después se siente mejor.")},
+language:{tab:"obs",t:t("Loss of her native German. She speaks English, sometimes French or Italian.","Pérdida de su alemán materno. Habla inglés, a veces francés o italiano.")},
+snakes:{tab:"obs",t:t("Hallucinations of black snakes. Her numb fingers seem to turn into snakes.","Alucinaciones de serpientes negras. Sus dedos entumecidos parecen volverse serpientes.")},
+sweeping:{tab:"obs",t:t("She calls telling the stories 'chimney sweeping' and the 'talking cure'. These are her own words.","Ella llama 'deshollinar la chimenea' y 'cura por la palabra' a contar las historias. Son palabras suyas.")},
+food:{tab:"obs",t:t("Refusing food. Eating almost nothing on some days.","Rechaza la comida. Casi no come en algunos días.")},
+water:{tab:"obs",t:t("Cannot drink water despite great thirst. She pushes the glass away.","No puede beber agua pese a una gran sed. Aparta el vaso.")},
+glass:{tab:"obs",t:t("Memory behind the water symptom: her disliked English companion let her dog drink from a glass. After recalling it with anger and disgust, the symptom vanished.","Recuerdo tras el síntoma del agua: la dama de compañía inglesa que le desagradaba dejó beber a su perro de un vaso. Tras recordarlo con rabia y asco, el síntoma desapareció.")},
+neuralgia:{tab:"obs",t:t("Severe facial neuralgia. Treated with morphine and chloral, and a growing risk of dependence.","Neuralgia facial intensa. Tratada con morfina y cloral, con riesgo creciente de dependencia.")}
+};
+var BASE_FACTS=["base","role"];
+
+var TERMS=[
+[t("Hysteria","Histeria"),t("An outdated 19th-century label for symptoms with no clear physical cause. Today these are usually described as functional or conversion symptoms.","Etiqueta anticuada del siglo XIX para síntomas sin causa física clara. Hoy suelen describirse como síntomas funcionales o de conversión.")],
+[t("Talking cure","Cura por la palabra"),t("Anna O.'s own name for how talking about distressing memories eased her symptoms. It inspired psychoanalysis.","Nombre que dio la propia Anna O. a cómo hablar de recuerdos angustiantes aliviaba sus síntomas. Inspiró el psicoanálisis.")],
+[t("Catharsis","Catarsis"),t("Emotional release when a memory is recalled with its feeling. Breuer saw it as the active ingredient.","Descarga emocional al recordar un hecho con su emoción. Breuer la veía como el ingrediente activo.")],
+[t("Therapeutic alliance","Alianza terapéutica"),t("The working bond of trust and shared goals between patient and clinician. It predicts good outcomes.","El vínculo de trabajo, con confianza y metas compartidas, entre paciente y clínico. Predice buenos resultados.")],
+[t("Boundaries","Límites"),t("The limits that keep a helping relationship safe: time, role, contact, and confidentiality.","Los límites que mantienen segura una relación de ayuda: tiempo, rol, contacto y confidencialidad.")],
+[t("Supervision","Supervisión"),t("Regular review of your work by a colleague. It protects patients and clinicians alike.","Revisión periódica de tu trabajo por un colega. Protege a pacientes y clínicos por igual.")]
+];
+
+var ENDS={
+handoff:{k:"handoff",title:t("THE HONEST HANDOFF","EL TRASPASO HONESTO"),body:t("You tell her the truth: she is better in places, not well. You refer her to a sanatorium, send your notes, and write to her. Months later she is stronger. The road is long, but it is a road with a plan.","Le dices la verdad: está mejor en algunos aspectos, pero no curada. La derivas a un sanatorio, envías tus notas y le escribes. Meses después está más fuerte. El camino es largo, pero es un camino con plan.")},
+road:{k:"road",title:t("A HARD ROAD, A PLAN","UN CAMINO DURO, CON UN PLAN"),body:t("You make some good calls and some rough ones. She gets real help, but less than she might have, and the strain on you shows. Recovery is possible, and slow.","Tomas algunas buenas decisiones y otras malas. Ella recibe ayuda real, pero menos de la que podría, y se nota el desgaste en ti. La recuperación es posible, y lenta.")},
+vigil:{k:"vigil",title:t("THE LONG VIGIL","LA LARGA VIGILIA"),body:t("You stay too close, too long, with too few limits. She leans on you more, and you grow more worn. Both of you pay for it. A wiser frame would have helped sooner.","Te quedas demasiado cerca, demasiado tiempo y con muy pocos límites. Ella se apoya más en ti y tú te desgastas más. Ambos pagan por ello. Un encuadre más sabio habría ayudado antes.")},
+oversold:{k:"oversold",title:t("THE CURE, OVERSOLD","LA CURA, EXAGERADA"),body:t("You declare her cured and move on. It makes a good story. It is also not true, and she is not well. This is nearly what Breuer did.","La declaras curada y sigues adelante. Hace una buena historia. También es falso y ella no está bien. Es casi lo que hizo Breuer.")}
+};
+
+var DEBRIEF=[
+t("Her real name was Bertha Pappenheim (1859 to 1936). 'Anna O.' was a pseudonym. Her identity was revealed in 1953, after her death in 1936.","Su nombre real era Bertha Pappenheim (1859 a 1936). 'Anna O.' era un seudónimo. Su identidad se reveló en 1953, tras su muerte en 1936."),
+t("Breuer treated her from late 1880 to mid 1882. Her father fell ill in 1880 and died on April 5, 1881. She called her method the 'talking cure' and 'chimney sweeping'. These were her phrases, not Breuer's.","Breuer la trató desde finales de 1880 hasta mediados de 1882. Su padre enfermó en 1880 y murió el 5 de abril de 1881. Ella llamó a su método 'cura por la palabra' y 'deshollinar la chimenea'. Eran frases suyas, no de Breuer."),
+t("Her symptoms included a nervous cough, stiffness and numbness in her right arm, vision troubles, loss of her German, hallucinations of snakes, refusal of food and drink, and severe facial pain.","Sus síntomas incluían tos nerviosa, rigidez y entumecimiento del brazo derecho, problemas de visión, pérdida del alemán, alucinaciones de serpientes, rechazo de comida y bebida, y dolor facial intenso."),
+t("The water episode is as Breuer wrote it: she recalled her English companion's dog drinking from a glass, felt anger and disgust, and the symptom ended. He took this as proof that memory plus feeling cures.","El episodio del agua fue como lo escribió Breuer: recordó al perro de su dama de compañía inglesa bebiendo de un vaso, sintió rabia y asco, y el síntoma terminó. Lo tomó como prueba de que recuerdo más emoción cura."),
+t("What really happened next: Breuer announced her cured in 1882, but she was not. In July 1882 he referred her to a sanatorium in Kreuzlingen, Switzerland. She was released in late October 1882. She also had a dependence on morphine and chloral. His published case (1895, in 'Studies on Hysteria', with Freud) left this out.","Lo que ocurrió después: Breuer la declaró curada en 1882, pero no lo estaba. En julio de 1882 la derivó a un sanatorio en Kreuzlingen, Suiza. Salió a finales de octubre de 1882. También tenía dependencia de morfina y cloral. Su caso publicado (1895, en 'Estudios sobre la histeria', con Freud) lo omitió."),
+t("A famous story says Breuer fled after a 'phantom pregnancy' scene. It comes from Freud's later retellings and is disputed by historians. Treat it as legend, not record.","Una historia famosa dice que Breuer huyó tras una escena de 'embarazo fantasma'. Viene de relatos posteriores de Freud y los historiadores la discuten. Trátala como leyenda, no como registro."),
+t("Bertha Pappenheim went on to a remarkable life: in Frankfurt she became a pioneering social worker and feminist, founded the Jewish Women's League in 1904, ran a home for girls and young women at Neu-Isenburg, wrote, and translated Mary Wollstonecraft. She did not want to be remembered as a case.","Bertha Pappenheim llevó una vida notable: en Fráncfort fue pionera del trabajo social y feminista, fundó la Liga de Mujeres Judías en 1904, dirigió un hogar para niñas y jóvenes en Neu-Isenburg, escribió y tradujo a Mary Wollstonecraft. No quiso ser recordada como un caso."),
+t("Modern readers still debate the diagnosis. Some argue a physical illness, such as a neurological or infectious cause, may have been involved. It cannot be settled from the records, so treat any single label with caution.","Hoy se sigue debatiendo el diagnóstico. Algunos sostienen que pudo haber una enfermedad física, de origen neurológico o infeccioso. No puede zanjarse con los registros, así que toma cualquier etiqueta con cautela.")
+];
+var SOURCES=t("Further reading: Breuer and Freud, Studies on Hysteria (1895). Henri Ellenberger, 'The Story of Anna O.' (1972). Mikkel Borch-Jacobsen, 'Remembering Anna O.' (1996). Albrecht Hirschmuller, The Life and Work of Josef Breuer (1989).","Lecturas: Breuer y Freud, Estudios sobre la histeria (1895). Henri Ellenberger, 'The Story of Anna O.' (1972). Mikkel Borch-Jacobsen, 'Remembering Anna O.' (1996). Albrecht Hirschmuller, The Life and Work of Josef Breuer (1989).");
+
+(function(){
+"use strict";
+var LANG="";try{LANG=localStorage.getItem("ao-lang")||""}catch(e){}
+var lq=location.search.match(/[?&]lang=(en|es)/);if(lq)LANG=lq[1];
+if(!LANG)LANG="en";
+var FAST=/[?&]fast=1/.test(location.search);
+function L(p){return p[LANG==="es"?1:0]}
+var UI={
+title:["CASE FILE 01: ANNA O.","CASO 01: ANNA O."],
+sub:["A PSYCHOLOGY TRAINING SIMULATION // COMPLEX CASES","UNA SIMULACIÓN DE ENTRENAMIENTO EN PSICOLOGÍA // CASOS COMPLEJOS"],
+bar:["SECURE TELEHEALTH CHAT","CHAT SEGURO DE TELESALUD"],
+sess:["Session","Sesión"],of:["of","de"],
+sound:["sound: ","sonido: "],on:["on","sí"],off:["off","no"],
+fileTitle:["CASE FILE","EXPEDIENTE"],
+tabs:[["Case","Caso"],["Observed","Observado"],["Notes","Notas"],["Terms","Términos"]],
+noObs:["Nothing observed yet.","Todavía no hay observaciones."],
+noNotes:["Your choices will be logged here.","Tus decisiones se anotarán aqui."],
+begin:["Begin session 1","Comenzar sesión 1"],
+next:["Begin session ","Comenzar sesión "],
+finish:["See your report card","Ver tu informe final"],
+intro1:["Complex cases are how psychologists learn. In this game you treat a real historical case, step by step, and get a report card at the end on how you did.","Los casos complejos son como aprenden los psicólogos. En este juego tratas un caso histórico real, paso a paso, y al final recibes un informe sobre tu desempeño."],
+disc:["EDUCATIONAL SIMULATION, NOT CLINICAL TRAINING. It simplifies real history and is not a substitute for supervised practice. It touches on mental illness, grief and medication dependence. Telehealth chat is a modern stand-in for 1880 house calls.","SIMULACIÓN EDUCATIVA, NO ENTRENAMIENTO CLÍNICO. Simplifica la historia real y no sustituye la practica supervisada. Toca temas de enfermedad mental, duelo y dependencia de medicamentos. El chat de telesalud es un sustituto moderno de las visitas a domicilio de 1880."],
+status:["connected // encrypted","conectada // cifrada"],
+typing:["Anna O. is typing...","Anna O. está escribiendo..."],
+you:["You (Dr. Breuer)","Tú (Dr. Breuer)"],ana:["Anna O.","Anna O."],
+sup:["SUPERVISOR","SUPERVISOR"],
+dim:{r:["Rapport","Vínculo"],i:["Insight","Comprensión"],e:["Ethics and boundaries","Ética y límites"],s:["Care and safety","Cuidado y seguridad"]},
+report:["REPORT CARD","INFORME FINAL"],grade:["Overall grade","Nota general"],
+glabel:{A:["Excellent practice","Práctica excelente"],B:["Strong practice","Práctica sólida"],C:["Developing","En desarrollo"],D:["Needs more practice","Necesita más práctica"]},
+ending:["Ending","Final"],
+strong:["Your strongest moments","Tus mejores momentos"],work:["Where to grow","Dónde crecer"],
+real:["WHAT REALLY HAPPENED","LO QUE REALMENTE OCURRIÓ"],
+again:["Play again","Jugar de nuevo"],
+endsSeen:["Endings found: ","Finales encontrados: "],
+foot:["Educational simulation, not clinical training. Real history, simplified. MIT licensed, free to use, just credit RickintheBox.","Simulación educativa, no entrenamiento clínico. Historia real, simplificada. Licencia MIT, de uso libre, solo da crédito a RickintheBox."],
+hint:["Tip: press 1, 2 or 3 to choose.","Consejo: pulsa 1, 2 o 3 para elegir."],
+langset:["Language: English.","Idioma: español."],
+moodN:["steady","estable"],moodA:["anxious","ansiosa"],moodT:["trusting","confiada"],moodW:["withdrawn","retraída"]
+};
+var $=function(i){return document.getElementById(i)};
+var S,LOG,TAB=0,PEND=null,BEST=null,SEEN={};
+try{BEST=localStorage.getItem("ao-best")||null}catch(e){}
+try{SEEN=JSON.parse(localStorage.getItem("ao-ends")||"{}")}catch(e){}
+function u(k){return UI[k][LANG==="es"?1:0]}
+function nGame(){S={si:0,ni:0,sc:{r:0,i:0,e:0,s:0},facts:{},picks:[],done:false,busy:false,mood:"n"};BASE_FACTS.forEach(function(f){S.facts[f]=1});LOG=[];PEND=null}
+/* audio */
+var AU={ctx:null,muted:false};try{AU.muted=localStorage.getItem("ao-muted")==="1"}catch(e){}
+function auStart(){if(AU.ctx)return;try{var C=window.AudioContext||window.webkitAudioContext;if(!C)return;AU.ctx=new C();AU.master=AU.ctx.createGain();AU.master.gain.value=AU.muted?0:0.5;AU.master.connect(AU.ctx.destination)}catch(e){AU.ctx=null}}
+function beep(fr,dur,vol,type,at){if(!AU.ctx||AU.muted)return;try{var c=AU.ctx,t0=c.currentTime+(at||0),o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.value=fr;g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol||0.05,t0+0.01);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g);g.connect(AU.master);o.start(t0);o.stop(t0+dur+0.02)}catch(e){}}
+function sfx(k){if(k==="msg"){beep(660,0.09,0.05);beep(880,0.12,0.04,"sine",0.08)}else if(k==="send"){beep(440,0.07,0.04,"triangle")}else if(k==="good"){beep(523,0.1,0.04);beep(784,0.16,0.04,"sine",0.1)}else if(k==="bad"){beep(220,0.2,0.04,"sawtooth")}else if(k==="end"){beep(392,0.2,0.05);beep(523,0.2,0.05,"sine",0.2);beep(659,0.4,0.05,"sine",0.4)}}
+function setMute(m){AU.muted=m;try{localStorage.setItem("ao-muted",m?"1":"0")}catch(e){}$("mute").textContent=u("sound")+u(m?"off":"on");$("mute").setAttribute("aria-pressed",m?"true":"false");if(AU.master)AU.master.gain.value=m?0:0.5}
+/* helpers */
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function add(entry){LOG.push(entry);drawLine(entry);scr()}
+function scr(){var c=$("chat");c.scrollTop=c.scrollHeight}
+function fmtD(d){var o=[];["r","i","e","s"].forEach(function(k){if(d[k])o.push(L(UI.dim[k])+" "+(d[k]>0?"+":"")+d[k])});return o.join("  ")}
+function drawLine(x){var c=$("chat"),b;
+if(x.k==="sys"){b=el("div","sys",L(x.t))}
+else if(x.k==="narr"){b=el("div","narr",L(x.t))}
+else if(x.k==="ana"||x.k==="you"){b=el("div","msg "+x.k);b.appendChild(el("div","who",(x.k==="ana"?u("ana"):u("you"))+" // "+x.time));b.appendChild(el("div","bub",L(x.t)))}
+else if(x.k==="sup"){b=el("div","sup");b.appendChild(el("span","tag",u("sup")+": "));b.appendChild(el("span","",L(x.t)));b.appendChild(el("div","dl",fmtD(x.d)))}
+if(b){x.node=b;c.appendChild(b)}}
+function redraw(){var c=$("chat");c.textContent="";LOG.forEach(drawLine);scr()}
+var CLOCK=19*60+5;
+function tm(){CLOCK+=2+Math.floor(Math.random()*3);var h=Math.floor(CLOCK/60)%24,m=CLOCK%60;return (h<10?"0":"")+h+":"+(m<10?"0":"")+m}
+function wait(ms,fn){S.busy=true;setTimeout(function(){fn()},FAST?20:ms)}
+function typing(on){var t=$("typing");t.textContent=on?u("typing"):"";t.style.visibility=on?"visible":"hidden"}
+function setMood(){var m=S.mood,txt=m==="t"?u("moodT"):m==="a"?u("moodA"):m==="w"?u("moodW"):u("moodN");$("mood").textContent=txt}
+function updHead(){var si=Math.min(S.si,SES.length-1);$("sessline").textContent=S.started?u("sess")+" "+(si+1)+" "+u("of")+" "+SES.length+" // "+L(SES[si].title):u("status");$("av").className="av m"+S.mood;setMood()}
+function moodFrom(){var p=S.sc.r;S.mood=p>=4?"t":p<=-2?"w":(S.sc.s<=-2?"a":"n")}
+/* case file */
+function drawFile(){var tabs=$("tabs"),p=$("pane");tabs.textContent="";UI.tabs.forEach(function(tb,i){var b=el("button",i===TAB?"on":"",L(tb));b.type="button";b.addEventListener("click",function(){TAB=i;drawFile()});tabs.appendChild(b)});
+p.textContent="";
+if(TAB===0||TAB===1){var tab=TAB===0?"case":"obs",n=0;Object.keys(FACTS).forEach(function(k){if(S.facts[k]&&FACTS[k].tab===tab){n++;p.appendChild(el("p","fact",L(FACTS[k].t)))}});if(!n)p.appendChild(el("p","dim",u("noObs")))}
+else if(TAB===2){if(!S.picks.length)p.appendChild(el("p","dim",u("noNotes")));S.picks.forEach(function(pk){var ch=SES[pk.s].nodes[pk.n].ch[pk.c];p.appendChild(el("p","fact",(pk.s+1)+"."+(pk.n+1)+"  "+L(ch.txt)))})}
+else{TERMS.forEach(function(tm){var d=el("div","term");d.appendChild(el("b","",L(tm[0])));d.appendChild(el("span","",L(tm[1])));p.appendChild(d)})}}
+/* flow */
+function drawChoices(){var c=$("choices");c.textContent="";if(!PEND)return;
+if(PEND.t==="choices"){var nd=SES[S.si].nodes[S.ni];nd.ch.forEach(function(ch,i){var b=el("button","choice");b.type="button";b.appendChild(el("span","num",String(i+1)));b.appendChild(el("span","",L(ch.txt)));b.addEventListener("click",function(){choose(i)});c.appendChild(b)});c.appendChild(el("div","hint",u("hint")))}
+else{var b=el("button","choice big");b.type="button";b.textContent=PEND.label();b.addEventListener("click",PEND.go);c.appendChild(b)}}
+function startSession(){var se=SES[S.si];S.started=true;add({k:"sys",t:[se.date[0]+" // "+se.title[0],se.date[1]+" // "+se.title[1]]});add({k:"narr",t:se.intro});S.ni=0;updHead();showNode()}
+function showNode(){var nd=SES[S.si].nodes[S.ni];PEND=null;drawChoices();typing(true);wait(900,function(){typing(false);add({k:"ana",t:nd.ana,time:tm()});sfx("msg");(nd.unlock||[]).forEach(function(f){S.facts[f]=1});drawFile();PEND={t:"choices"};S.busy=false;drawChoices()})}
+function choose(i){if(S.busy||!PEND||PEND.t!=="choices")return;S.busy=true;auStart();var se=SES[S.si],nd=se.nodes[S.ni],ch=nd.ch[i];PEND=null;drawChoices();sfx("send");
+S.picks.push({s:S.si,n:S.ni,c:i});add({k:"you",t:ch.txt,time:tm()});
+["r","i","e","s"].forEach(function(k){S.sc[k]+=ch.d[k]});(ch.fact||[]).forEach(function(f){S.facts[f]=1});moodFrom();updHead();drawFile();
+typing(true);wait(1100,function(){typing(false);add({k:"ana",t:ch.rep,time:tm()});sfx("msg");
+var tot=ch.d.r+ch.d.i+ch.d.e+ch.d.s;
+wait(500,function(){add({k:"sup",t:ch.fb,d:ch.d});sfx(tot>=3?"good":tot<=-1?"bad":"msg");
+wait(700,function(){advance()})})})}
+function advance(){var se=SES[S.si];S.busy=false;
+if(S.ni<se.nodes.length-1){S.ni++;showNode();return}
+add({k:"narr",t:se.close});
+if(S.si<SES.length-1){PEND={t:"next",label:function(){return u("next")+(S.si+2)},go:function(){S.si++;startSession()}};drawChoices()}
+else{PEND={t:"end",label:function(){return u("finish")},go:function(){showReport()}};drawChoices()}}
+/* report */
+function range(){var mn={r:0,i:0,e:0,s:0},mx={r:0,i:0,e:0,s:0};SES.forEach(function(se){se.nodes.forEach(function(nd){["r","i","e","s"].forEach(function(k){var v=nd.ch.map(function(c){return c.d[k]});mn[k]+=Math.min.apply(null,v);mx[k]+=Math.max.apply(null,v)})})});return {mn:mn,mx:mx}}
+function pct(){var rg=range(),o={};["r","i","e","s"].forEach(function(k){o[k]=Math.round(100*(S.sc[k]-rg.mn[k])/(rg.mx[k]-rg.mn[k]))});return o}
+function pickEnd(p,ov){var last=S.picks[S.picks.length-1];if(last&&last.c===1)return "oversold";if(p.e<45||p.s<45)return "vigil";if(ov>=72)return "handoff";return "road"}
+function gradeOf(ov){return ov>=85?"A":ov>=70?"B":ov>=55?"C":"D"}
+function showReport(){S.done=true;PEND=null;drawChoices();var p=pct(),ov=Math.round((p.r+p.i+p.e+p.s)/4),g=gradeOf(ov),ek=pickEnd(p,ov);
+SEEN[ek]=1;try{localStorage.setItem("ao-ends",JSON.stringify(SEEN));var order="DCBA";if(!BEST||order.indexOf(g)>order.indexOf(BEST)){BEST=g;localStorage.setItem("ao-best",g)}}catch(e){}
+S.report={p:p,ov:ov,g:g,ek:ek};sfx("end");drawReport()}
+function drawReport(){var R=S.report;if(!R)return;var c=$("chat");c.textContent="";var w=el("div","rep");
+w.appendChild(el("h2","",u("report")));
+var top=el("div","top");var gr=el("div","grade",R.g);top.appendChild(gr);var gt=el("div","");gt.appendChild(el("div","gl",u("grade")+": "+R.ov+"/100"));gt.appendChild(el("div","gn",L(UI.glabel[R.g])));top.appendChild(gt);w.appendChild(top);
+["r","i","e","s"].forEach(function(k){var row=el("div","bar2");row.appendChild(el("span","bl",L(UI.dim[k])));var tr=el("span","tr");var fl=el("span","fl");fl.style.width=R.p[k]+"%";tr.appendChild(fl);row.appendChild(tr);row.appendChild(el("span","bv",R.p[k]+"%"));w.appendChild(row)});
+var en=ENDS[R.ek];w.appendChild(el("h3","",u("ending")+": "+L(en.title)));w.appendChild(el("p","",L(en.body)));
+var sc=S.picks.map(function(pk){var ch=SES[pk.s].nodes[pk.n].ch[pk.c];return {t:ch.d.r+ch.d.i+ch.d.e+ch.d.s,fb:ch.fb,at:(pk.s+1)+"."+(pk.n+1)}});
+var best=sc.slice().sort(function(a,b){return b.t-a.t}).filter(function(x){return x.t>=3}).slice(0,3),low=sc.slice().sort(function(a,b){return a.t-b.t}).filter(function(x){return x.t<=0}).slice(0,3);
+function list(h,a){if(!a.length)return;w.appendChild(el("h3","",h));var ul=el("ul","");a.forEach(function(x){ul.appendChild(el("li","",x.at+"  "+L(x.fb)))});w.appendChild(ul)}
+list(u("strong"),best);list(u("work"),low);
+w.appendChild(el("h3","",u("real")));var ul2=el("ul","");DEBRIEF.forEach(function(d){ul2.appendChild(el("li","",L(d)))});w.appendChild(ul2);
+w.appendChild(el("p","dim",L(SOURCES)));
+var n=Object.keys(SEEN).length;w.appendChild(el("p","dim",u("endsSeen")+n+"/4"));
+var b=el("button","choice big",u("again"));b.type="button";b.addEventListener("click",function(){nGame();TAB=0;S.started=false;drawStart();drawFile();updHead()});w.appendChild(b);
+c.appendChild(w);c.scrollTop=0}
+function drawStart(){var c=$("chat");c.textContent="";typing(false);var w=el("div","start");w.appendChild(el("h2","",u("title")));w.appendChild(el("p","",u("intro1")));w.appendChild(el("p","disc",u("disc")));if(BEST)w.appendChild(el("p","dim",(LANG==="es"?"Mejor nota: ":"Best grade: ")+BEST));
+c.appendChild(w);PEND={t:"next",label:function(){return u("begin")},go:function(){auStart();var cc=$("chat");cc.textContent="";startSession()}};drawChoices()}
+/* language */
+function applyLang(){document.documentElement.lang=LANG;document.title=u("title")+" // "+(LANG==="es"?"un juego para estudiantes de psicología":"a game for psychology students");$("h1").textContent=u("title");$("sub").textContent=u("sub");$("barl").textContent=u("bar");$("lang").textContent=LANG==="es"?"ES":"EN";$("ftitle").textContent=u("fileTitle");$("foot").textContent=u("foot");setMute(AU.muted);drawFile();updHead();
+if(S.report&&S.done){drawReport()}else if(!S.started){drawStart()}else{redraw();drawChoices()}}
+function setLang(l){LANG=l;try{localStorage.setItem("ao-lang",l)}catch(e){}applyLang()}
+$("lang").addEventListener("click",function(){setLang(LANG==="es"?"en":"es")});
+$("mute").addEventListener("click",function(){auStart();setMute(!AU.muted)});
+document.addEventListener("keydown",function(e){if(!PEND||PEND.t!=="choices"||S.busy)return;var n=parseInt(e.key,10);if(n>=1&&n<=3)choose(n-1)});
+window.__ao={get S(){return S},choose:choose,setLang:setLang,pct:pct,SES:SES};
+nGame();S.started=false;applyLang();
+})();
+
+</script></body></html>
